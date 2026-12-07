@@ -133,6 +133,13 @@ export OPENMP_LIBS="-lomp"
 export ac_cv_java_include="-I%{_jvmdir}/java/include -I%{_jvmdir}/java/include/linux"
 # slibtool keeps its m4 files outside aclocal's default search path.
 export ACLOCAL_PATH="/usr/share/slibtool${ACLOCAL_PATH:+:$ACLOCAL_PATH}"
+# slibtool provides LT_PATH_LD, not the obsolete AC_PROG_LD name.
+cat >> acinclude.m4 << 'EOF'
+
+m4_ifndef([AC_PROG_LD],
+[AC_DEFUN([AC_PROG_LD],
+[AC_CHECK_TOOL([LD], [ld], [ld])])])
+EOF
 %configure \
 	--enable-shared \
 	--enable-static \
