@@ -41,6 +41,8 @@ Patch4:		beecrypt-4.2.1-gcc4.7.patch
 Patch5:		beecrypt_arm_configure_fix.patch
 Patch6:		beecrypt-4.2.1-icu-61.patch
 Patch7:		beecrypt-4.2.1-cast-uchar.patch
+# blockmode.c calls swapu32 without a declaration. C23 rejects that.
+Patch8:		beecrypt-4.2.1-endianness-include.patch
 
 # Refreshing config.guess and regenerating the autotools files needs these.
 BuildRequires:	autoconf
