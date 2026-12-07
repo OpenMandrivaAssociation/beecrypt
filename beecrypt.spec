@@ -42,6 +42,12 @@ Patch5:		beecrypt_arm_configure_fix.patch
 Patch6:		beecrypt-4.2.1-icu-61.patch
 Patch7:		beecrypt-4.2.1-cast-uchar.patch
 
+# Refreshing config.guess and regenerating the autotools files needs these.
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	gnu-config
+BuildRequires:	m4
+BuildRequires:	slibtool
 %if %{with docs}
 # MD this is really ridiculous
 # try bootstrapping a core package with theses BRs
