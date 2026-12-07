@@ -131,6 +131,8 @@ files needed for using java with beecrypt.
 export OPENMP_LIBS="-lomp"
 
 export ac_cv_java_include="-I%{_jvmdir}/java/include -I%{_jvmdir}/java/include/linux"
+# slibtool keeps its m4 files outside aclocal's default search path.
+export ACLOCAL_PATH="/usr/share/slibtool${ACLOCAL_PATH:+:$ACLOCAL_PATH}"
 %configure \
 	--enable-shared \
 	--enable-static \
