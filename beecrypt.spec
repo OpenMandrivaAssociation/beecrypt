@@ -48,6 +48,7 @@ BuildRequires:	automake
 BuildRequires:	gnu-config
 BuildRequires:	m4
 BuildRequires:	slibtool
+BuildRequires:	make
 %if %{with docs}
 # MD this is really ridiculous
 # try bootstrapping a core package with theses BRs
