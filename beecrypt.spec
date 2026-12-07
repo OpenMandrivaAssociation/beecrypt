@@ -1,4 +1,3 @@
-%bcond_without python
 %bcond_with cplusplus
 %bcond_with docs
 %ifnarch %{mips} %{armx} %{riscv}
@@ -22,6 +21,8 @@ Release:	40
 Group:		System/Libraries
 License:	LGPLv2+
 Url:		https://beecrypt.sourceforge.net/
+Obsoletes:	python-%{name} < %{EVRD}
+Obsoletes:	%{name}-python < %{EVRD}
 Source0:	http://prdownloads.sourceforge.net/beecrypt/%{name}-%{version}.tar.gz
 Patch0:		beecrypt-4.1.2-biarch.patch
 # AdamW: ugly patch simply defines upstream's odd libaltdir variable to be 
@@ -56,9 +57,6 @@ BuildRequires:	tetex-dvips
 BuildRequires:	tetex-latex
 BuildRequires:	texlive-doublestroke
 %endif
-%if %{with python}
-BuildRequires:	pkgconfig(python2)
-%endif
 %if %{with cplusplus}
 BuildRequires:	pkgconfig(icu-uc)
 %endif
@@ -92,17 +90,6 @@ Provides:	%{name}-devel = %{EVRD}
 %description -n %{devname}
 Beecrypt is a general-purpose cryptography library.  This package contains
 files needed for developing applications with beecrypt.
-
-%if %{with python}
-%package -n python-%{name}
-Summary:	Files needed for python applications using beecrypt
-Group:		Development/C
-%rename		%{name}-python
-
-%description -n python-%{name}
-Beecrypt is a general-purpose cryptography library.  This package contains
-files needed for using python with beecrypt.
-%endif
 
 %if %{with cplusplus}
 %package -n %{libname_cxx}
@@ -142,9 +129,7 @@ export ac_cv_java_include="-I%{_jvmdir}/java/include -I%{_jvmdir}/java/include/l
 	--enable-shared \
 	--enable-static \
 	--enable-openmp \
-%if %{with python}
-	--with-python=%{__python2} \
-%endif
+	--without-python \
 %if %{with cplusplus}
 	--with-cplusplus \
 %else
@@ -173,9 +158,6 @@ make bench || :
 %install
 %make_install
 
-# XXX nuke unpackaged files, artifacts from using libtool to produce module
-rm -f %{buildroot}%{py_platsitedir}/_bc.*a
-
 %files -n %{libname}
 %{_libdir}/libbeecrypt.so.%{major}*
 
@@ -189,16 +171,8 @@ rm -f %{buildroot}%{py_platsitedir}/_bc.*a
 %{_libdir}/%{name}/base.so
 %{_libdir}/%{name}/*.a
 %endif
-%if %{with python}
-%{py2_platsitedir}/_bc.a
-%endif
 %{_libdir}/*.a
 %{_libdir}/*.so
-
-%if %{with python}
-%files -n python-%{name}
-%{py2_platsitedir}/_bc.so
-%endif
 
 %if %{with cplusplus}
 %files -n %{libname_cxx}
